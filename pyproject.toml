@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "micmute"
+dynamic = ["version"]
+description = "Mute, unmute or toggle your microphone from the command line on Linux, macOS and Windows"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Vasilis Papaspyrou" }]
+keywords = ["microphone", "mute", "audio", "cli", "pipewire", "pulseaudio"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Multimedia :: Sound/Audio :: Mixers",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+micmute = "micmute.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Vasilis414/micmute"
+Issues = "https://github.com/Vasilis414/micmute/issues"
+
+[tool.hatch.version]
+path = "src/micmute/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/micmute"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
